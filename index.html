@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <title>Business Analysts Chapter – Support & Delivery</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-alt: #141b2f;
+      --card-bg: #181f35;
+      --accent-support: #3fa9f5;
+      --accent-delivery: #8bc34a;
+      --text-main: #f5f7ff;
+      --text-muted: #b0b7d1;
+      --border-subtle: rgba(255, 255, 255, 0.06);
+      --shadow-soft: 0 14px 40px rgba(0, 0, 0, 0.45);
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+      --gap-lg: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1b2440 0, #050712 55%, #02030a 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 32px 16px;
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .page-header {
+      margin-bottom: 24px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      font-weight: 650;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .page-subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 800px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      background: rgba(17, 24, 39, 0.7);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 18px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(10, 15, 30, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .tab {
+      border: none;
+      outline: none;
+      cursor: pointer;
+      font-size: 12px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease;
+    }
+
+    .tab span.dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .tab.support span.dot {
+      background: var(--accent-support);
+    }
+
+    .tab.delivery span.dot {
+      background: var(--accent-delivery);
+    }
+
+    .tab.active {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      transform: translateY(-1px);
+    }
+
+    .streams {
+      margin-top: 20px;
+    }
+
+    .stream-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.28));
+      border-radius: 24px;
+      padding: 20px 20px 22px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stream-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.07), transparent 55%);
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .stream-card.hidden {
+      display: none;
+    }
+
+    .stream-header {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .stream-title {
+      font-size: 18px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .stream-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .stream-chip {
+      font-size: 11px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: rgba(0, 0, 0, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stream-chip span.dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .stream-chip.support span.dot {
+      background: var(--accent-support);
+    }
+
+    .stream-chip.delivery span.dot {
+      background: var(--accent-delivery);
+    }
+
+    .section {
+      position: relative;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .section-block {
+      margin-top: 10px;
+    }
+
+    h4 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    ul {
+      margin-left: 16px;
+      margin-top: 4px;
+      margin-bottom: 6px;
+      padding-left: 4px;
+    }
+
+    ul li {
+      font-size: 13px;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    ul li span.muted {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .inline-tag {
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: rgba(0, 0, 0, 0.45);
+      margin-left: 6px;
+      color: var(--text-muted);
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 10px 18px;
+    }
+
+    @media (max-width: 960px) {
+      .grid-two {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .pill {
+      font-size: 11px;
+      border-radius: var(--radius-pill);
+      padding: 3px 8px;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    .table-like {
+      margin-top: 8px;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .table-row {
+      display: grid;
+      grid-template-columns: 26px minmax(0, 160px) minmax(0, 1fr);
+      padding: 6px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 12px;
+      align-items: flex-start;
+    }
+
+    .table-row.header {
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 11px;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .table-row:last-child {
+      border-bottom: none;
+    }
+
+    .table-row span.idx {
+      color: var(--text-muted);
+      font-size: 11px;
+      margin-top: 1px;
+    }
+
+    .highlight-box {
+      margin-top: 10px;
+      border-radius: var(--radius-lg);
+      border: 1px dashed rgba(255, 255, 255, 0.2);
+      padding: 9px 11px;
+      background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.05), transparent 60%);
+    }
+
+    .highlight-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .highlight-list {
+      font-size: 13px;
+      color: var(--text-main);
+    }
+
+    .diagram-placeholder {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius-lg);
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .stream-footer-note {
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <h1 class="page-title">Business Analysts Chapter</h1>
+      <p class="page-subtitle">
+        Διαχωρισμός ρόλων και δραστηριοτήτων ανάμεσα σε <strong>Application Support</strong> &amp; <strong>Delivery</strong> streams, 
+        με έμφαση σε tasks, challenges, προτάσεις βελτίωσης και key takeaways για το Chapter.
+      </p>
+      <div class="badge-row">
+        <div class="badge">Chapter: Business Analysts</div>
+        <div class="badge">Streams: Support &amp; Delivery</div>
+        <div class="badge">Use: Presentation / HTML content</div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab support active" data-target="support-stream">
+          <span class="dot"></span> Support BA Stream
+        </button>
+        <button class="tab delivery" data-target="delivery-stream">
+          <span class="dot"></span> Delivery BA Stream
+        </button>
+      </div>
+    </header>
+
+    <main class="streams">
+      <!-- SUPPORT STREAM -->
+      <section class="stream-card" id="support-stream">
+        <div class="stream-header">
+          <div class="stream-title">
+            <span class="stream-subtitle">Stream</span>
+            <span>Business Analysts – Application Support</span>
+          </div>
+          <div class="stream-chip support">
+            <span class="dot"></span> Support
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">1. Πεδίο ευθύνης &amp; κύριες δραστηριότητες</div>
+
+          <div class="section-block">
+            <h4>A. Διαχείριση OCTs &amp; STTs</h4>
+            <p>Οι BA’s του Support stream αποτελούν το βασικό σημείο αναφοράς για τη λειτουργική υποστήριξη των συστημάτων και των ροών.</p>
+            <ul>
+              <li>Έλεγχος εισόδου νέων OCTs &amp; STTs και κατηγοριοποίηση με βάση τις περιγραφές των χρηστών.</li>
+              <li>Διερεύνηση και επίλυση:
+                <ul>
+                  <li>ημερήσια OCTs,</li>
+                  <li>backlog OCTs,</li>
+                  <li>escalated OCTs.</li>
+                </ul>
+              </li>
+              <li>Σύνδεση των tickets με υφιστάμενα PBIs και δημιουργία νέων PBIs όταν εντοπίζονται μαζικά/επαναλαμβανόμενα θέματα.</li>
+              <li>Συντονισμός με Development και Datafix για τεχνικές διορθώσεις.</li>
+              <li>Χρήση εργαλείων και βάσεων:
+                <div class="pill-list">
+                  <span class="pill">SIEBEL</span>
+                  <span class="pill">GLOB</span>
+                  <span class="pill">WVDSL</span>
+                  <span class="pill">WEPL</span>
+                  <span class="pill">WFTTH</span>
+                  <span class="pill">WLLU</span>
+                  <span class="pill">BUS_USER</span>
+                  <span class="pill">Toad / SQL tools (Citrix)</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="section-block">
+            <h4>B. Διαχείριση PBIs &amp; Release After Care</h4>
+            <ul>
+              <li>Αναγνώριση μαζικών θεμάτων μέσα από την καθημερινή ροή OCTs και άνοιγμα PBIs για περαιτέρω τεχνική ανάλυση και διόρθωση.</li>
+              <li>Παρακολούθηση PBIs μέχρι την τελική επιβεβαίωση επίλυσης στην παραγωγή.</li>
+              <li>Συμμετοχή σε <strong>release after care</strong> συναντήσεις, σε συνεργασία με τον αντίστοιχο liaison της Ανάπτυξης.</li>
+              <li>Ενδεικτικά σενάρια PBIs:
+                <ul>
+                  <li>ανεπαρκής τεχνική υλοποίηση ή ελλιπές/προβληματικό UAT,</li>
+                  <li>ροές που “χαλάνε” μετά από release,</li>
+                  <li>data misalignments μεταξύ εσωτερικών συστημάτων (π.χ. MCV, CRM, S4, Portals).</li>
+                </ul>
+              </li>
+              <li>Συμμετοχή στην προτεραιοποίηση PBIs ώστε να επιταχύνεται η επίλυση θεμάτων με άμεσο εμπορικό impact.</li>
+            </ul>
+          </div>
+
+          <div class="section-block">
+            <h4>C. Παρακολούθηση Stuck Orders &amp; Backlog</h4>
+            <ul>
+              <li>Καθημερινή στόχευση στη μείωση των stuck orders στον Business Tracker
+                <span class="inline-tag">typical target: &lt;500 / ειδικές περιπτώσεις: ~400</span>
+              </li>
+              <li>Χρήση DBeaver σε replica της παραγωγής για ανάλυση και διερεύνηση.</li>
+              <li>Δημιουργία workarounds για καθημερινή διαχείριση επαναλαμβανόμενων σεναρίων.</li>
+              <li>Άνοιγμα νέων PBIs όταν απαιτείται μόνιμη τεχνική διόρθωση.</li>
+              <li>Διαχείριση backlog OCTs ανά κατηγορία:
+                <ul>
+                  <li>εκκρεμότητες παλαιών παραγγελιών που μπλοκάρουν νέες,</li>
+                  <li>stuck χωρίς αυτοματοποίηση λόγω πολυπλοκότητας,</li>
+                  <li>γνωστές αστοχίες υλοποίησης / μη κάλυψη διαδικασιών,</li>
+                  <li>χειροκίνητες ενέργειες (π.χ. διόρθωση τιμολογίων, αφαιρέσεις εκπτώσεων).</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+
+          <div class="section-block">
+            <h4>D. Reporting, Escalations &amp; Agile Support Tasks</h4>
+            <ul>
+              <li>Διαχείριση escalated OCTs μέσω Excel και παραγωγή σχετικών στατιστικών (π.χ. ανά περιοχή, root cause, PBI linkage).</li>
+              <li>Ανάλυση γενικών/ασαφών σφαλμάτων (“Πρόβλημα με την παραγγελία - επικοινωνήστε με το IT”) με πολλαπλές δοκιμές και σύγκριση με ομοειδή περιστατικά.</li>
+              <li>Εκτέλεση επιμέρους ενεργειών της agile ομάδας (π.χ. στατιστικά για escalation OCTs, daily reports).</li>
+            </ul>
+          </div>
+
+          <div class="diagram-placeholder">
+            Placeholder για διάγραμμα: Support Operating Model / Flows OCT → PBI → Fix
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">2. Key Challenges (Support)</div>
+
+          <div class="table-like">
+            <div class="table-row header">
+              <div>#</div>
+              <div>Challenge</div>
+              <div>Επιπτώσεις</div>
+            </div>
+
+            <div class="table-row">
+              <span class="idx">1</span>
+              <div>Ασαφή / γενικά μηνύματα σφάλματος</div>
+              <div>Μεγάλος χρόνος διερεύνησης, πολλαπλές δοκιμές για εντοπισμό root cause.</div>
+            </div>
+
+            <div class="table-row">
+              <span class="idx">2</span>
+              <div>Περιορισμένη πρόσβαση σε πληροφορίες νέων έργων / προϊόντων</div>
+              <div>Δυσκολία κατανόησης λειτουργικότητας, ειδικά σε flows που εμφανίζονται πρώτη φορά σε OCTs.</div>
+            </div>
+
+            <div class="table-row">
+              <span class="idx">3</span>
+              <div>Έλλειψη ενιαίου καναλιού ενημέρωσης για releases</div>
+              <div>Οι BA’s ενημερώνονται ad-hoc, οδηγώντας σε αιφνιδιασμούς στην παραγωγή.</div>
+            </div>
+
+            <div class="table-row">
+              <span class="idx">4</span>
+              <div>Πολύπλοκες διασυνδέσεις μεταξύ συστημάτων</div>
+              <div>Δυσκολία στην εύρεση του πραγματικού σημείου αστοχίας (MCV, S4HANA, Portals κ.λπ.).</div>
+            </div>
+
+            <div class="table-row">
+              <span class="idx">5</span>
+              <div>Απουσία ξεκάθαρων contact points με Development</div>
+              <div>Καθυστερήσεις σε διερεύνηση / workarounds, αυξημένος φόρτος επικοινωνίας.</div>
+            </div>
+
+            <div class="table-row">
+              <span class="idx">6</span>
+              <div>Συχνές αλλαγές προτεραιοτήτων</div>
+              <div>Αστάθεια στον καθημερινό στόχο (OCT vs PBI vs stuck) και πίεση στην ομάδα.</div>
+            </div>
+
+            <div class="table-row">
+              <span class="idx">7</span>
+              <div>Μεταβάσεις εργαλείων και virtual περιβάλλοντα</div>
+              <div>Καθυστερήσεις λόγω χρήσης πολλαπλών virtual περιβαλλόντων (π.χ. Citrix) και αλλαγής SQL εργαλείων.</div>
+            </div>
+
+            <div class="table-row">
+              <span class="idx">8</span>
+              <div>Ανάγκη ενίσχυσης τεχνικής κατάρτισης</div>
+              <div>Περιορισμένη χρήση εργαλείων όπως FSM, SOPAUI μειώνει την ταχύτητα διερεύνησης.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">3. Προτάσεις / Ευκαιρίες βελτίωσης (Support)</div>
+          <div class="grid-two">
+            <div class="section-block">
+              <h4>Process &amp; Communication</h4>
+              <ul>
+                <li>Δημιουργία <strong>ενιαίας πλατφόρμας ενημέρωσης</strong> για νέα έργα, releases και οδηγίες χρήσης (με κατηγοριοποίηση ανά domain).</li>
+                <li>Καθιέρωση τακτικών <strong>BA–Dev–Commercial alignment meetings</strong> για OCTs, PBIs και releases.</li>
+                <li>Υποχρεωτικό <strong>pre-release briefing</strong> προς Support για κάθε νέο rollout.</li>
+              </ul>
+            </div>
+            <div class="section-block">
+              <h4>Tools, Training &amp; AI</h4>
+              <ul>
+                <li>Πρόσβαση σε επιπλέον εργαλεία (FSM, SOPAUI, αυτοματισμοί Datafix) και αντίστοιχη εκπαίδευση.</li>
+                <li>Βελτίωση <strong>error handling</strong> με πιο συγκεκριμένα μηνύματα/κωδικούς.</li>
+                <li>Σχεδιασμός <strong>AI-based υποστήριξης</strong> για τους BA’s (keywords → πιθανές αιτίες, σχετικά PBIs, γνωστά workarounds).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">4. Key takeaways (Support)</div>
+          <div class="highlight-box">
+            <div class="highlight-title">Support BA – Summary</div>
+            <div class="highlight-list">
+              • Κομβικός ρόλος στη λειτουργική συνέχεια των συστημάτων (OCT → PBI → Fix).<br />
+              • Διαχείριση υψηλού όγκου και πολυπλοκότητας θεμάτων με άμεσο business impact.<br />
+              • Κύρια pain points: πληροφόρηση, εργαλεία, προτεραιότητες, contact points.<br />
+              • Ώριμες ευκαιρίες βελτίωσης μέσω καλύτερης τεκμηρίωσης, tooling και AI υποστήριξης.
+            </div>
+          </div>
+          <p class="stream-footer-note">
+            Η εικόνα του Support stream μπορεί να χρησιμοποιηθεί ως βάση για Chapter-level initiatives (tooling, AI, process harmonization).
+          </p>
+        </div>
+      </section>
+
+      <!-- DELIVERY STREAM -->
+      <section class="stream-card hidden" id="delivery-stream">
+        <div class="stream-header">
+          <div class="stream-title">
+            <span class="stream-subtitle">Stream</span>
+            <span>Business Analysts – Delivery</span>
+          </div>
+          <div class="stream-chip delivery">
+            <span class="dot"></span> Delivery
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">1. Πεδίο ευθύνης &amp; κύριες δραστηριότητες</div>
+
+          <div class="section-block">
+            <h4>A. Feasibility &amp; Demand Analysis</h4>
+            <ul>
+              <li><strong>Feasibility of projects:</strong> κατανόηση απαιτήσεων σε κάθε εμπλεκόμενο σύστημα, εντοπισμός μη εφικτών σημείων και έγκαιρη επικοινωνία προς PO / Business.</li>
+              <li>Συνεργασία με τον PO για <strong>εκτίμηση effort</strong> ανά σύστημα/ομάδα/vendor.</li>
+              <li>Συμμετοχή σε workshops με Business και Product Owners για clarification και alignment.</li>
+            </ul>
+          </div>
+
+          <div class="section-block">
+            <h4>B. Analysis &amp; Design</h4>
+            <ul>
+              <li>Συγγραφή <strong>Functional Specification Documents (FSDs)</strong> και υποστήριξη του Business στη διαμόρφωση απαιτήσεων.</li>
+              <li>Συμμετοχή σε design workshops με developers.</li>
+              <li>Διασφάλιση ευθυγράμμισης με το <strong>Target Architecture</strong> του οργανισμού όπου εφαρμόζεται.</li>
+              <li>Έλεγχος για <strong>design gaps</strong> σε σχέση με τα business requirements.</li>
+            </ul>
+          </div>
+
+          <div class="section-block">
+            <h4>C. Testing &amp; Delivery Quality</h4>
+            <ul>
+              <li>Συγγραφή <strong>SIT scenarios</strong> και δημιουργία Redmine projects.</li>
+              <li>Δράση ως <strong>SIT/UAT coordinator</strong> σε mode 2 projects.</li>
+              <li>Εκπροσώπηση της ομάδας σε SIT/UAT status meetings.</li>
+              <li>Εμπλουτισμός Jira tasks όλων των μελών της ομάδας με τις απαραίτητες πληροφορίες (links σε FSD, technical design, logs κ.λπ.).</li>
+            </ul>
+          </div>
+
+          <div class="section-block">
+            <h4>D. Project &amp; KPI Support</h4>
+            <ul>
+              <li>Υποστήριξη του PO στη διαχείριση και παρακολούθηση των tasks όλων των μελών του squad
+                <span class="inline-tag">follow-up, deadlines, dependencies</span>
+              </li>
+              <li>Διαχείριση <strong>Saving KPIs</strong>:
+                <ul>
+                  <li>Squad cost vs squad revenues per sprint,</li>
+                  <li>cost per team member,</li>
+                  <li>cost per system,</li>
+                  <li>cost per vendor.</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+
+          <div class="diagram-placeholder">
+            Placeholder για διάγραμμα: Delivery Lifecycle (Feasibility → Analysis/Design → SIT/UAT → Go-Live)
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">2. Key Challenges (Delivery)</div>
+
+          <div class="table-like">
+            <div class="table-row header">
+              <div>#</div>
+              <div>Challenge</div>
+              <div>Επιπτώσεις</div>
+            </div>
+
+            <div class="table-row">
+              <span class="idx">1</span>
+              <div>Μη ποιοτική ή ελλιπής τεκμηρίωση από Business</div>
+              <div>Καθυστερεί το feasibility, αυξάνει τον κίνδυνο rework και design gaps.</div>
+            </div>
+
+            <div class="table-row">
+              <span class="idx">2</span>
+              <div>Καθυστερημένη υποβολή demands</div>
+              <div>Δυσχεραίνει τον προγραμματισμό του roadmap και την κατανομή χωρητικότητας.</div>
+            </div>
+
+            <div class="table-row">
+              <span class="idx">3</span>
+              <div>UAT σενάρια δεν παραδίδονται στο τέλος του Analysis phase</div>
+              <div>Παρά την agreed διαδικασία, οδηγεί σε design gaps και αυξημένα defects αργότερα.</div>
+            </div>
+
+            <div class="table-row">
+              <span class="idx">4</span>
+              <div>Mode 3 έργα με πολλά workshops &amp; status sessions</div>
+              <div>2–4 ώρες την ημέρα σε administrative meetings όταν τρέχουν πολλά Mode 3 projects παράλληλα, με αποτέλεσμα υψηλό κόστος και πίεση στην πραγματική παραγωγική χωρητικότητα.</div>
+            </div>
+
+            <div class="table-row">
+              <span class="idx">5</span>
+              <div>Περιορισμένη γνώση σε νέα domains (π.χ. mobile)</div>
+              <div>Μειώνει την αποτελεσματική συνεισφορά σε νέα έργα και καθυστερεί τον ρυθμό ωρίμανσης της ομάδας σε αυτά τα streams.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">3. Προτάσεις / Ευκαιρίες βελτίωσης (Delivery)</div>
+          <div class="grid-two">
+            <div class="section-block">
+              <h4>Documentation &amp; Tasks</h4>
+              <ul>
+                <li>Διασφάλιση ότι υπάρχει πάντα πλήρης τεκμηρίωση (Functional &amp; Technical Design) σε κάθε έργο.</li>
+                <li>Δημιουργία <strong>πιο αναλυτικών build tasks ανά σύστημα</strong> στο Jira μετά την ολοκλήρωση του Design.</li>
+              </ul>
+            </div>
+            <div class="section-block">
+              <h4>UAT &amp; Capacity Model</h4>
+              <ul>
+                <li>Επανεπιβεβαίωση της διαδικασίας ώστε τα <strong>UAT σενάρια να παραδίδονται στο τέλος του Analysis</strong> και όχι στην πορεία.</li>
+                <li>Επανεξέταση του engagement model για <strong>Mode 3 projects</strong>, με στόχο τη μείωση του administrative overhead (workshops &amp; status meetings).</li>
+                <li>Στοχευμένη εκπαίδευση για ενίσχυση γνώσης σε <strong>mobile και convergent flows</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">4. Key takeaways (Delivery)</div>
+          <div class="highlight-box">
+            <div class="highlight-title">Delivery BA – Summary</div>
+            <div class="highlight-list">
+              • Κρίσιμος ρόλος στη γέφυρα Business–IT–Delivery governance.<br />
+              • Η ποιότητα τεκμηρίωσης (Business &amp; IT) και UAT πειθαρχίας είναι καταλυτική για την επιτυχία των έργων.<br />
+              • Mode 3 engagement και καθημερινό meeting load επηρεάζουν άμεσα την παραγωγικότητα.<br />
+              • Υπάρχει σημαντικό potential σε standardization, documentation discipline και καλύτερο capacity management.
+            </div>
+          </div>
+          <p class="stream-footer-note">
+            Το Delivery stream συμπληρώνει το Support stream και μαζί ορίζουν το πλήρες αποτύπωμα του BA Chapter στον κύκλο ζωής των έργων και της παραγωγής.
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.tab');
+      const support = document.getElementById('support-stream');
+      const delivery = document.getElementById('delivery-stream');
+
+      function showStream(targetId) {
+        if (targetId === 'support-stream') {
+          support.classList.remove('hidden');
+          delivery.classList.add('hidden');
+        } else {
+          delivery.classList.remove('hidden');
+          support.classList.add('hidden');
+        }
+      }
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          const target = tab.getAttribute('data-target');
+          showStream(target);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
